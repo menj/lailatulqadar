@@ -204,7 +204,7 @@ Theme Options has a new card layout with tabs that switch without a reload. Ever
 == Changelog ==
 
 = 1.25.0 =
-* A glossary of the guide's Arabic terms in English and Malay: twenty-nine terms, each with its Arabic, a short definition, a link to the page that explains it, and a note naming the classical book and page where the definition comes from one.
+* A glossary of the guide's Arabic terms in English and Malay: twenty-nine terms, each with its Arabic, a short definition and a link to the page that explains it. Where a definition comes from a classical scholar, a note names the book and page.
 
 = 1.24.0 =
 * The development files an FTP upload brings along (.git and the other dot files, and the bin, tests and tools folders) are deleted from the live theme folder on the first request after an update and every hour after, one request at a time. Local and development sites keep them, as does any site that defines LQ_KEEP_DOTFILES as true.

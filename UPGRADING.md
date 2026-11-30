@@ -14,6 +14,10 @@ An upload straight into the live folder is riskier. While one of the PHP files `
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## To 1.25.0
+
+Open any admin page once after the update: setup publishes the Glossary in both languages, and the footer and the Sitemap list it. Clear any page cache. If you edited the footer in the Site Editor, its menu block still lists the footer pages, so the Glossary appears there too.
+
 ## To 1.24.0
 
 The theme now deletes its development files from the live server by itself: every dot entry at the top of the theme folder but `.htaccess`, `.user.ini` and `.well-known` (so `.git`, `.github`, `.gitignore`, `.claude` and the like), and the `bin/`, `tests/` and `tools/` folders. Nothing else in the theme is touched.
@@ -384,7 +388,7 @@ Everything below is a plan, open to change. Each item says why it is here. An it
 
 - Run the tests on PHP 8.4 in CI. The theme needs 8.4 since 1.22.0, while the tests here run on whatever PHP the machine has, and WP TOC's own code only loads on 8.4.
 - Keep `wp-toc/` in step with https://github.com/menj/wp-toc. It is a copy, so a new WP TOC release reaches the theme only when the folder is copied again and `inc/toc.php` checked against its filters.
-- Duʿāʾ, evidence and Qurʾān verse blocks, and a glossary. `SSOT.md` planned them for November to mid-December 2026, and `blocks/` has none of them yet.
+- Duʿāʾ, evidence and Qurʾān verse blocks. `SSOT.md` planned them for November to mid-December 2026, and `blocks/` has none of them yet. The glossary planned with them shipped in 1.25.0.
 - A performance pass and a pre-season SEO review, by 15 January 2027. Ramadan 1448 is expected to begin on 8 February 2027, and `SSOT.md` sets this date.
 - Keep the `.htaccess` sections on a network. `lq_sec_remove_htaccess()` takes them out on any theme switch, while another site on the network may still run the theme; the error pages already stay.
 - Refuse the core files without mod_rewrite. The direct-access section is inside `<IfModule mod_rewrite.c>` only; an Apache 2.4 `<If>` would cover a server without it.

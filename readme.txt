@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.24.0
+Stable tag: 1.25.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -31,6 +31,7 @@ The site has no blog. Post addresses and feeds send visitors to the home page of
 * Social profile icons for twenty-one networks, a reading progress bar, unlisted pages and search addresses of the form /search/term/.
 * A Print or save as PDF button on guide pages, and a print layout in black on white with the menus left out, the link addresses written out and the Arabic kept in its own type.
 * A button, in the theme colours, that lets readers add the site as a preferred source in Google Search.
+* A glossary of the Arabic terms the guide uses, in English and Malay, linked from the footer.
 * A Security tab that closes XML-RPC, application passwords and REST writes from outside the browser, holds gambling spam as Pending and offers a spam scan.
 
 == Usage ==
@@ -137,6 +138,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.25.0 =
+Open any admin page once after updating, so setup publishes the new Glossary in English and Malay.
+
 = 1.24.0 =
 The theme now deletes .git, the other dot files and the bin, tests and tools folders from its folder on the live server, on the first request after the update and every hour. A staging copy that should keep them sets WP_ENVIRONMENT_TYPE to development or defines LQ_KEEP_DOTFILES as true first. With DISABLE_WP_CRON set, call wp-cron.php from a server cron at least hourly.
 
@@ -198,6 +202,9 @@ Four plugin features are built in. Once the new Reading and sharing tab is set, 
 Theme Options has a new card layout with tabs that switch without a reload. Every setting keeps its value. Setup runs once on the first admin visit.
 
 == Changelog ==
+
+= 1.25.0 =
+* A glossary of the guide's Arabic terms in English and Malay: twenty-nine terms, each with its Arabic, a short definition, a link to the page that explains it, and a note naming the classical book and page where the definition comes from one.
 
 = 1.24.0 =
 * The development files an FTP upload brings along (.git and the other dot files, and the bin, tests and tools folders) are deleted from the live theme folder on the first request after an update and every hour after, one request at a time. Local and development sites keep them, as does any site that defines LQ_KEEP_DOTFILES as true.

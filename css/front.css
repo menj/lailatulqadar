@@ -1898,3 +1898,79 @@ video {
 		color: LinkText;
 	}
 }
+
+/* ---------- Glossary (content/<lang>/glossary.json) ----------
+ * One card a term, on the palette, so both schemes follow. The anchor of
+ * each entry clears the sticky header when a link lands on it. */
+.lq-glossary {
+	display: grid;
+	gap: 0.75rem;
+	margin: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--50);
+	padding: 0;
+}
+
+.lq-glossary__entry {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--wp--preset--color--accent-3);
+	border-radius: var(--wp--custom--radius--medium, 14px);
+	background: var(--wp--preset--color--accent-5);
+	scroll-margin-top: 6rem;
+}
+
+.lq-glossary__entry:target {
+	border-color: var(--wp--preset--color--accent-1);
+	box-shadow: 0 0 0 2px var(--wp--preset--color--accent-1);
+}
+
+.lq-glossary dt {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	margin: 0 0 0.35rem;
+}
+
+.lq-glossary dfn {
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--wp--preset--font-size--large);
+	color: var(--wp--preset--color--contrast);
+}
+
+.lq-glossary__ar {
+	font-family: var(--wp--preset--font-family--naskh);
+	font-size: 1.25em;
+	line-height: 1.6;
+	color: var(--wp--preset--color--accent-1);
+}
+
+.lq-glossary dd {
+	margin: 0;
+}
+
+.lq-glossary dd p {
+	margin: 0 0 0.5rem;
+}
+
+.lq-glossary .lq-glossary__more {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--interface);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.lq-glossary__entry {
+		transition: border-color var(--lq-dur-2) var(--lq-ease), box-shadow var(--lq-dur-2) var(--lq-ease);
+	}
+}
+
+@media (forced-colors: active) {
+	.lq-glossary__entry {
+		border-color: CanvasText;
+	}
+
+	.lq-glossary__entry:target {
+		outline: 2px solid Highlight;
+	}
+}

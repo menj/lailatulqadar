@@ -173,7 +173,8 @@ tr,
 .lq-brief,
 .lq-photo,
 .lq-figure,
-.wp-block-footnotes li {
+.wp-block-footnotes li,
+.lq-glossary__entry {
 	break-inside: avoid;
 	page-break-inside: avoid;
 }

@@ -2,6 +2,16 @@
 
 All notable changes to the Lailatulqadar theme are recorded here.
 
+## 1.25.0 (2026-11-30)
+
+A glossary of the guide's Arabic terms, in English and Malay.
+
+### Added
+- **Glossary** at `/glossary/` and `/ms/glosari/` (page key `glossary`, footer and Sitemap, outside the reading path). Twenty-nine terms in four groups: the night and its chapter, worship in the night, sources and gradings, and time and the calendar. Each entry gives the term, its Arabic, a short definition that agrees with the page that treats it, and a link to that page, whose text names the term for screen readers.
+- Definitions from the classical scholars, each with a note naming the book, volume and page and quoting the Arabic as the printed edition gives it, read on shamela.ws on 30 November 2026: Ibn Ḥajar's *Fatḥ al-Bārī* on iʿtikāf and on the name tarāwīḥ; al-Nawawī's commentary on Muslim for the ṣaḥīḥ grading, for al-Khaṭṭābī's account of the ḥasan and the weak, for marfūʿ and mawqūf, and for his statement that Laylat al-Qadr exists and is seen every year in Ramadan; and Ṣaḥīḥ al-Bukhārī no. 993 on witr. The other notes are the guide's own, already verified, carried over from the pages.
+- `DefinedTermSet` with a `DefinedTerm` for each entry (name, Arabic as `alternateName`, description, its anchor, the page it links to as `subjectOf`) in the page's graph: `lq_sc_glossary()` in `inc/schema-content.php`, the node in `inc/schema.php`.
+- `.lq-glossary` styles in `css/front.css`: one card a term on the palette, the Arabic in the Naskh face, the entry a link lands on outlined in the accent, and each card kept whole in print.
+
 ## 1.24.0 (2026-11-24)
 
 Development files clean-up: an FTP upload of the working copy no longer leaves the repository and the development folders on the live server.

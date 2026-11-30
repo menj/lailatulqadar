@@ -30,6 +30,7 @@ Version 1.24.0. This file records the architecture, stored data and binding deci
 - Spelling variants belong in schema `alternateName` and the FAQ, never rotated through body copy. Exception adopted in 1.1.0 on the keyword evidence ("laylatul qadr" 4,400 US searches a month against 1,300 for "laylat al qadr"): the home and Duʿāʾ title tags carry "(Laylatul Qadr)", and the English front-page introduction names that spelling once.
 - Audience: mixed. English at the site root, Malay under `/ms/`.
 - Arabic terms carry transliteration and translation on first use.
+- No concession to critics. The site answers critics of Islam and Islamophobes and concedes them no point (owner decision of 30 November 2026). A critic's claim appears only to be answered, and the answer is the site's position. Never write that a critic has a point, is partly right or raises a fair or valid objection; never write "admittedly", "to be fair", "critics rightly note" or "both sides"; never leave an objection standing behind a hedge; and never take over a critic's framing or terms. Where a critic misquotes, mistranslates, cuts a text from its context or leans on a weak report, say so plainly and name the text. The answer rests on the Qurʾān, the authentic Sunnah and the classical scholars, read through `.claude/FARUQI.md`. Sources are still quoted exactly and graded truthfully: a weak report is called weak and the answer comes from the sound evidence, because a misquoted or misgraded source would hand the critic the very point this rule withholds.
 
 ## File map
 

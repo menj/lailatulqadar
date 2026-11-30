@@ -1,6 +1,6 @@
 # Lailatulqadar: Single Source of Truth
 
-Version 1.24.0. This file records the architecture, stored data and binding decisions for the Lailatulqadar child theme. Update it with every release.
+Version 1.25.0. This file records the architecture, stored data and binding decisions for the Lailatulqadar child theme. Update it with every release.
 
 ## Identity
 
@@ -30,6 +30,7 @@ Version 1.24.0. This file records the architecture, stored data and binding deci
 - Spelling variants belong in schema `alternateName` and the FAQ, never rotated through body copy. Exception adopted in 1.1.0 on the keyword evidence ("laylatul qadr" 4,400 US searches a month against 1,300 for "laylat al qadr"): the home and Duʿāʾ title tags carry "(Laylatul Qadr)", and the English front-page introduction names that spelling once.
 - Audience: mixed. English at the site root, Malay under `/ms/`.
 - Arabic terms carry transliteration and translation on first use.
+- No concession to critics. The site answers critics of Islam and Islamophobes and concedes them no point (owner decision of 30 November 2026). A critic's claim appears only to be answered, and the answer is the site's position. Never write that a critic has a point, is partly right or raises a fair or valid objection; never write "admittedly", "to be fair", "critics rightly note" or "both sides"; never leave an objection standing behind a hedge; and never take over a critic's framing or terms. Where a critic misquotes, mistranslates, cuts a text from its context or leans on a weak report, say so plainly and name the text. The answer rests on the Qurʾān, the authentic Sunnah and the classical scholars, read through `.claude/FARUQI.md`. Sources are still quoted exactly and graded truthfully: a weak report is called weak and the answer comes from the sound evidence, because a misquoted or misgraded source would hand the critic the very point this rule withholds.
 
 ## File map
 
@@ -56,7 +57,7 @@ Version 1.24.0. This file records the architecture, stored data and binding deci
 | `tests/security-detector-test.php` | Detector self-test against every shipped article, page definition and pattern, and the attack samples |
 | `js/vendor/adhan.min.js`, `js/vendor/adhan.js` | adhan 4.4.6 prayer-time library (MIT); `adhan.js` is its unminified source, loaded when `SCRIPT_DEBUG` is on |
 | `inc/schema.php` | JSON-LD graph, breadcrumb trail, XML sitemap trimming, Rank Math merge (`lq_rank_math_json_ld()` on `rank_math/json_ld`). Every Article carries an image: featured image, else the lead photograph from `inc/data/images.json`, else the site mark |
-| `inc/schema-content.php` | Readers for what a page shows (questions, steps, tables, verses, hadith, diagrams, footnotes, photo blocks) and the graph merge. No WordPress calls |
+| `inc/schema-content.php` | Readers for what a page shows (questions, steps, tables, verses, hadith, diagrams, footnotes, photo blocks, glossary entries) and the graph merge. No WordPress calls |
 | `tests/schema-graph-test.php`, `tests/stubs/wordpress.php` | Graph self-test over every page in both languages, with and without Rank Math. Run `php tests/schema-graph-test.php` |
 | `inc/image-sitemap.php` | Image sitemap at /image-sitemap.xml (featured images and photo blocks of every published page), named in robots.txt; off while an SEO plugin is active |
 | `blocks/breadcrumbs/` | Visible breadcrumbs above the page title |
@@ -161,7 +162,7 @@ Version 1.24.0. This file records the architecture, stored data and binding deci
 
 ## Page registry
 
-Keys, in reading order: `home`, `start`, `what`, `surah`, `when`, `last10`, `signs`, `worship`, `dua`, `planner`, `faq`, `sources`, `dilemma`, `about`, `sitemap`, `contact`. Titles, slugs, menu labels, title tags, meta descriptions, focus keywords and menu membership live in `inc/data/pages.json` (data only, read with `json_decode()` by `lq_page_definitions()` in `inc/helpers.php`); setup does not run while that file cannot be read, since every guide page would otherwise look retired. Setup runs on the first admin visit (manage_options) after activation or a version change, never on a front-end request. It publishes the home and sitemap pages in both languages and every page whose article ships in `content/<lang>/<key>.json`; a page with no shipped article (About, Contact) stays a draft. When a shipped article changes, a page whose content and footnotes still match `_lq_seed_hash` (or, before the hash, an earlier shipped version in `inc/data/seed-history.json`) is replaced through `wp_update_post()`, which keeps a revision, and keeps its status; an edited page is never overwritten and is listed on the Tools tab with a button to replace it. Copies of guide pages the theme created (carrying `_lq_lang`) that the registry no longer points to go to the trash when they hold no text or only text the theme wrote; edited copies are kept and reported; pages without the marker are never touched. Menus list published pages only; the reading path also shows unpublished pages as "Coming soon". Malay pages sit beneath the Malay home at /ms/. Keyword targets per page: docs/seo.md.
+Keys, in reading order: `home`, `start`, `what`, `surah`, `when`, `last10`, `signs`, `worship`, `dua`, `planner`, `faq`, `sources`, `dilemma`, `glossary` (1.25.0), `about`, `sitemap`, `contact`. Titles, slugs, menu labels, title tags, meta descriptions, focus keywords and menu membership live in `inc/data/pages.json` (data only, read with `json_decode()` by `lq_page_definitions()` in `inc/helpers.php`); setup does not run while that file cannot be read, since every guide page would otherwise look retired. Setup runs on the first admin visit (manage_options) after activation or a version change, never on a front-end request. It publishes the home and sitemap pages in both languages and every page whose article ships in `content/<lang>/<key>.json`; a page with no shipped article (About, Contact) stays a draft. When a shipped article changes, a page whose content and footnotes still match `_lq_seed_hash` (or, before the hash, an earlier shipped version in `inc/data/seed-history.json`) is replaced through `wp_update_post()`, which keeps a revision, and keeps its status; an edited page is never overwritten and is listed on the Tools tab with a button to replace it. Copies of guide pages the theme created (carrying `_lq_lang`) that the registry no longer points to go to the trash when they hold no text or only text the theme wrote; edited copies are kept and reported; pages without the marker are never touched. Menus list published pages only; the reading path also shows unpublished pages as "Coming soon". Malay pages sit beneath the Malay home at /ms/. Keyword targets per page: docs/seo.md.
 
 Title tags always read `<page title, keyword or description> | Lailatulqadar` in both languages and stay under 60 characters with the site name (`LQ_TITLE_LIMIT` 59, `LQ_TITLE_SITE`, `LQ_TITLE_SEP` in `inc/seo.php`). The registry's `seo` value and the `_lq_seo_title` meta hold the page part, 43 characters at most with `[lq_ramadan]` counted as its year; the theme composes the whole tag (`lq_compose_title()`) and gives every other view the same form, cutting a long page part at a word. With Rank Math active, setup writes the whole tag into `rank_math_title`, and `lq_rank_math_title()` (on `rank_math/frontend/title`) holds whatever Rank Math prints to the same form: its site name and separator are replaced by " | Lailatulqadar" and a long page part is cut at a word. Setup replaces a stored title tag only when it is empty, too long, or one the theme wrote as that page's default in an earlier release (`inc/data/title-history.json`, keyed by page and language); an editor's title is never replaced unless it runs over the limit.
 
@@ -278,7 +279,7 @@ The first plan for the theme ran as below. The two open rows moved to the roadma
 | 1.8.0 | Parent-theme compatibility with Twenty Twenty-Five 1.5 (done) |
 | 1.9.0 | Built-in English and Malay; Polylang removed (done) |
 | 1.9.8 | Malay translations of the articles (done) |
-| 1.10.0 | Duʿāʾ, evidence and Qurʾān verse blocks, glossary; November to mid-December 2026 (open, see `UPGRADING.md`) |
+| 1.10.0 | Duʿāʾ, evidence and Qurʾān verse blocks, glossary; November to mid-December 2026 (the glossary shipped in 1.25.0; the blocks are open, see `UPGRADING.md`) |
 | 1.11.0 | Performance pass and pre-season SEO review; by 15 January 2027 (open, see `UPGRADING.md`) |
 
 Parent theme: Twenty Twenty-Five, tested with 1.5 (docs/parent-theme.md).
@@ -310,6 +311,8 @@ Remote requests (decision of 22 November 2026, with 1.23.0): the theme loads not
 Print (1.23.0): a printed or PDF page is black on white in both schemes, carries its own address under the title and leaves out everything that only works on screen.
 
 Development files (decision of 24 November 2026, with 1.24.0): the live theme folder holds no repository or development folders. The theme deletes the top-level dot entries except `.htaccess`, `.user.ini` and `.well-known`, and `bin/`, `tests/` and `tools/`, on the first request after each version change and every hour; `docs/` stays, since Theme Options links to `docs/settings.md`. Local and development sites, and `LQ_KEEP_DOTFILES`, keep them. Only one request runs it, under a database lease.
+
+Glossary (owner decision of 30 November 2026, with 1.25.0): a page of its own, `/glossary/` and `/ms/glosari/`, in the footer and the Sitemap and outside the reading path. Every definition agrees with the page the entry links to. A definition taken from a classical scholar carries a note with the book, volume and page and the Arabic copied from the printed edition on shamela.ws. dorar.net and sunnah.com refuse automated reading, so new notes of 30 November 2026 were checked on shamela.ws alone.
 
 ## Release checklist
 

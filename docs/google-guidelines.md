@@ -46,6 +46,7 @@ On 3 November 2026 the owner ruled that the site keeps every schema.org type tha
 | Quotation, Chapter, Book, PropertyValue | Verses and hadith cards | The Arabic text, the translation shown, the footnote's collection, number and grading |
 | CreativeWork | Footnotes that name a source | The core footnotes |
 | Table | Captioned tables | Caption and header cells |
+| DefinedTermSet, DefinedTerm | The Glossary (1.25.0) | Each entry: the term, its Arabic, its definition, its anchor and the page it links to |
 
 With Rank Math active, the theme adds these to Rank Math's graph through `rank_math/json_ld` and prints nothing itself. Under another SEO plugin the theme prints no structured data and leaves the XML sitemap alone.
 

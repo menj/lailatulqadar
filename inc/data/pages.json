@@ -278,6 +278,27 @@
 			"focus": "dilema islam"
 		}
 	},
+	"glossary": {
+		"sets": [
+			"footer"
+		],
+		"primary": {
+			"title": "Glossary",
+			"slug": "glossary",
+			"short": "Glossary",
+			"seo": "Glossary of Laylat al-Qadr Terms",
+			"meta": "The Arabic terms of Laylat al-Qadr explained: qadr, iʿtikāf, tarāwīḥ, witr, ṣaḥīḥ and more, each with its source. Look up a term.",
+			"focus": "laylatul qadr glossary"
+		},
+		"secondary": {
+			"title": "Glosari",
+			"slug": "glosari",
+			"short": "Glosari",
+			"seo": "Glosari Istilah Lailatulqadar",
+			"meta": "Istilah Arab berkaitan Lailatulqadar dijelaskan: qadar, iktikaf, tarawih, witir, sahih dan lain-lain, berserta sumbernya.",
+			"focus": "istilah lailatulqadar"
+		}
+	},
 	"about": {
 		"sets": [
 			"footer"

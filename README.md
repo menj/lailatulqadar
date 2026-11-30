@@ -10,7 +10,7 @@ Releases are in `CHANGELOG.md`, and the update notes and the roadmap in `UPGRADI
 
 | Item | Value |
 |---|---|
-| Version | 1.24.0 (`style.css`, `LQ_VERSION` in `functions.php`) |
+| Version | 1.25.0 (`style.css`, `LQ_VERSION` in `functions.php`) |
 | Parent | Twenty Twenty-Five, which must stay installed (tested with its 1.5) |
 | WordPress | 6.7 or later, tested up to 7.1 |
 | PHP | 8.4 or later. The bundled WP TOC needs it; on an older PHP it does not load and the site shows no table of contents |
@@ -136,6 +136,10 @@ The page details block (`blocks/page-details/render.php`) adds two items: the Pr
 ### Google preferred source
 
 `inc/preferred-source.php` follows Google's "preferred sources" help page. `lailatulqadar_prefsrc_html( $place )` draws the button (`.lq-prefsrc`, styled in `css/front.css`) for `guide` (page details block), `footer` (the `lailatulqadar/preferred-source` block with `context` footer in `parts/footer.html`) and `inline` (the block elsewhere, `[lailatulqadar_preferred_source]`). The button is always a link to `https://www.google.com/preferences/source?q=<domain>`; `lailatulqadar_prefsrc_domain()` takes the host of `home_url()`, or '' for a site in a subdirectory, which Google does not list, and then nothing prints. In `button` mode `lailatulqadar_prefsrc_enqueue()`, called each time a button prints, loads `https://news.google.com/swg/js/v1/publisher.js` (async, `preferred-sources-control="manual"` added by `lailatulqadar_prefsrc_script_tag()`) and `js/preferred-source.js`, so only views that print a button load them (a block theme renders the template before `wp_head`); the script queues on `PREFERRED_SOURCE`, calls `init()` with the theme (`dark` for night, `light` for dawn, the system's for auto) and `ms` or `en`, and turns a click into `addPreferredSource()`. If the library fails, the link still goes to Google's tool.
+
+### Glossary
+
+`content/<lang>/glossary.json` is the Glossary page (key `glossary`, sets `footer`), seeded and refreshed by setup like any article. Its terms sit in `<dl class="lq-glossary">` blocks, one per group, each entry a `<div class="lq-glossary__entry" id="<term>">` holding the `<dt>` (`<dfn>` and the Arabic in `.lq-glossary__ar`) and the `<dd>` (the definition, then a `.lq-glossary__more` link to the page that treats the term, written as `{{url:<key>}}`). `lq_sc_glossary()` reads that markup and `lq_schema_graph()` turns it into a `DefinedTermSet` with a `DefinedTerm` per entry. The styles are the `.lq-glossary` rules in `css/front.css`. A new term goes in both languages, with an `id` that stays fixed, since other pages may link to it.
 
 `inc/footnotes.php`: `lailatulqadar_footnote_ref_ids()` (on `the_content` at 12) gives the second and later citations of one footnote the ids `<note>-link-2`, `-link-3`, since core repeats `<note>-link` at each.
 

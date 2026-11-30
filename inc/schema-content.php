@@ -150,6 +150,34 @@ function lq_sc_tables( $content ) {
 }
 
 /**
+ * Glossary entries (dl.lq-glossary, the Glossary page): each term with its
+ * anchor, its Arabic, its definition and the guide page it links to.
+ *
+ * @param string $content Block markup.
+ * @return array[] Each: id, name, arabic, text, more (URL or '').
+ */
+function lq_sc_glossary( $content ) {
+	preg_match_all( '#<div class="lq-glossary__entry" id="([a-z0-9-]+)"><dt>(.*?)</dt><dd>(.*?)</dd></div>#su', (string) $content, $m, PREG_SET_ORDER );
+	$out = array();
+	foreach ( $m as $entry ) {
+		$name   = preg_match( '#<dfn>(.*?)</dfn>#su', $entry[2], $d ) ? lq_sc_text( $d[1] ) : '';
+		$arabic = preg_match( '#<span class="lq-glossary__ar"[^>]*>(.*?)</span>#su', $entry[2], $a ) ? lq_sc_text( $a[1] ) : '';
+		$text   = preg_match( '#<p>(.*?)</p>#su', $entry[3], $p ) ? lq_sc_text( preg_replace( '#<sup\b.*?</sup>#su', '', $p[1] ) ) : '';
+		$more   = preg_match( '#<p class="lq-glossary__more"><a href="([^"]+)"#su', $entry[3], $l ) ? html_entity_decode( $l[1], ENT_QUOTES, 'UTF-8' ) : '';
+		if ( '' !== $name ) {
+			$out[] = array(
+				'id'     => $entry[1],
+				'name'   => $name,
+				'arabic' => $arabic,
+				'text'   => $text,
+				'more'   => $more,
+			);
+		}
+	}
+	return $out;
+}
+
+/**
  * Quoted scripture: Qurʾān verses (figure.lq-verse) and hadith cards
  * (figure.lq-hadith-card), with the translation and source line shown.
  *

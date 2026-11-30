@@ -387,6 +387,44 @@ function lq_schema_graph() {
 		$extra[] = $node;
 	}
 
+	// The Glossary page's terms, as one DefinedTermSet.
+	$terms = lq_sc_glossary( $content );
+	if ( $terms ) {
+		$set_id = $url . '#glossary';
+		$items  = array();
+		foreach ( $terms as $term ) {
+			$item = array(
+				'@type'            => 'DefinedTerm',
+				'@id'              => $url . '#' . $term['id'],
+				'name'             => $term['name'],
+				'url'              => $url . '#' . $term['id'],
+				'inDefinedTermSet' => array( '@id' => $set_id ),
+				'inLanguage'       => $lang,
+			);
+			if ( '' !== $term['arabic'] ) {
+				$item['alternateName'] = $term['arabic'];
+			}
+			if ( '' !== $term['text'] ) {
+				$item['description'] = $term['text'];
+			}
+			if ( '' !== $term['more'] && 0 === strpos( $term['more'], 'http' ) ) {
+				$item['subjectOf'] = array(
+					'@type' => 'WebPage',
+					'url'   => $term['more'],
+				);
+			}
+			$items[] = $item;
+		}
+		$extra[] = array(
+			'@type'          => 'DefinedTermSet',
+			'@id'            => $set_id,
+			'name'           => $post ? wp_strip_all_tags( get_the_title( $id ) ) : '',
+			'inLanguage'     => $lang,
+			'isPartOf'       => array( '@id' => $main_id ),
+			'hasDefinedTerm' => $items,
+		);
+	}
+
 	// Footnotes that name a source, and the scripture the page quotes.
 	$notes     = $post ? lq_page_footnotes( $id ) : array();
 	$note_html = array();

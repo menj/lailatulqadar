@@ -29,6 +29,7 @@ Targeting the off-topic clusters would dilute the site's topical focus on one ni
 | Signs | laylatul qadr signs (320) | 990 | Rain, moon, sunrise |
 | FAQ | long-tail questions | 510 | Menstruation, time zones, duration |
 | Hadith and Sources | laylatul qadr hadith (40) | 130 | Supports E-E-A-T more than traffic |
+| Glossary | laylatul qadr glossary; the terms themselves (qadr meaning, itikaf, tarawih, witr) | not measured | Each term has its own anchor and DefinedTerm |
 
 ## Malay targets
 

@@ -14,6 +14,10 @@ An upload straight into the live folder is riskier. While one of the PHP files `
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## To 1.25.1
+
+Nothing to do. Fill in the Goodreads or Wikipedia address under Theme Options > Reading and sharing > Social icons to show their icons.
+
 ## To 1.25.0
 
 Open any admin page once after the update: setup publishes the Glossary in both languages, and the footer and the Sitemap list it. Clear any page cache. If you edited the footer in the Site Editor, its menu block still lists the footer pages, so the Glossary appears there too.

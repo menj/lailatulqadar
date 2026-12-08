@@ -3,7 +3,7 @@
  * Social profile icons: the lailatulqadar/social-icons block (in the footer
  * part), the [lailatulqadar_social_icons] shortcode and the "Social icons"
  * pattern. Inline SVGs from the Minimalist Social Icons Pack (GPL; the
- * twenty-one in images/social/ come from CC0 sources). Profile URLs are set in
+ * twenty-three in images/social/ come from CC0 sources). Profile URLs are set in
  * Theme Options > Reading and sharing.
  *
  * @package Lailatulqadar
@@ -40,11 +40,15 @@ function lailatulqadar_social_networks() {
 		'substack'   => 'Substack',
 		'medium'     => 'Medium',
 		'github'     => 'GitHub',
+		'goodreads'  => 'Goodreads',
+		'wikipedia'  => 'Wikipedia',
 	);
 }
 
 /**
- * Networks with a URL: key => array( label, url ).
+ * Networks with a URL and an icon: key => array( label, url ). A network
+ * whose SVG is missing (an upload still in progress) is left out, so no
+ * link prints without its icon.
  *
  * @return array
  */
@@ -52,7 +56,7 @@ function lailatulqadar_social_profiles() {
 	$out = array();
 	foreach ( lailatulqadar_social_networks() as $key => $label ) {
 		$url = esc_url_raw( (string) lq_setting( 'social_' . $key ), array( 'http', 'https' ) );
-		if ( '' !== $url ) {
+		if ( '' !== $url && '' !== lailatulqadar_social_svg( $key ) ) {
 			$out[ $key ] = array( $label, $url );
 		}
 	}

@@ -249,6 +249,8 @@ function lq_sanitize_settings( $input ) {
 			case 'social_substack':
 			case 'social_medium':
 			case 'social_github':
+			case 'social_goodreads':
+			case 'social_wikipedia':
 				$value = esc_url_raw( trim( (string) $value ), array( 'http', 'https' ) );
 				break;
 			case 'rpb_color':

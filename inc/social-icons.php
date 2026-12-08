@@ -46,7 +46,9 @@ function lailatulqadar_social_networks() {
 }
 
 /**
- * Networks with a URL: key => array( label, url ).
+ * Networks with a URL and an icon: key => array( label, url ). A network
+ * whose SVG is missing (an upload still in progress) is left out, so no
+ * link prints without its icon.
  *
  * @return array
  */
@@ -54,7 +56,7 @@ function lailatulqadar_social_profiles() {
 	$out = array();
 	foreach ( lailatulqadar_social_networks() as $key => $label ) {
 		$url = esc_url_raw( (string) lq_setting( 'social_' . $key ), array( 'http', 'https' ) );
-		if ( '' !== $url ) {
+		if ( '' !== $url && '' !== lailatulqadar_social_svg( $key ) ) {
 			$out[ $key ] = array( $label, $url );
 		}
 	}

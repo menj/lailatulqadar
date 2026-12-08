@@ -81,6 +81,8 @@ function lq_default_settings() {
 		'social_substack'         => '',
 		'social_medium'           => '',
 		'social_github'           => '',
+		'social_goodreads'        => '',
+		'social_wikipedia'        => '',
 		'prefsrc_mode'            => 'link',
 		'prefsrc_footer'          => '1',
 		'prefsrc_guide'           => '1',

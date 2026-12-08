@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.25.0
+Stable tag: 1.25.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,7 +28,7 @@ The site has no blog. Post addresses and feeds send visitors to the home page of
 * Title tags in the form "page title | Lailatulqadar" under 60 characters, meta descriptions, structured data, an XML and an image sitemap. With Rank Math active the theme hands over and joins its graph.
 * Guide pages show when they were published and last updated, the date they were last checked against their sources, the reading time, a contents list, the evidence and sources they rest on, and the previous and next page of the reading path. Every date carries its Hijri date, in English or in Malay as the page is.
 * Contextual links from the first mention of a subject to the page that treats it, on this site or another.
-* Social profile icons for twenty-one networks, a reading progress bar, unlisted pages and search addresses of the form /search/term/.
+* Social profile icons for twenty-three networks, a reading progress bar, unlisted pages and search addresses of the form /search/term/.
 * A Print or save as PDF button on guide pages, and a print layout in black on white with the menus left out, the link addresses written out and the Arabic kept in its own type.
 * A button, in the theme colours, that lets readers add the site as a preferred source in Google Search.
 * A glossary of the Arabic terms the guide uses, in English and Malay, linked from the footer.
@@ -138,6 +138,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.25.1 =
+Nothing to do. Two new profile fields, Goodreads and Wikipedia, wait under Reading and sharing.
+
 = 1.25.0 =
 Open any admin page once after updating, so setup publishes the new Glossary in English and Malay.
 
@@ -202,6 +205,9 @@ Four plugin features are built in. Once the new Reading and sharing tab is set, 
 Theme Options has a new card layout with tabs that switch without a reload. Every setting keeps its value. Setup runs once on the first admin visit.
 
 == Changelog ==
+
+= 1.25.1 =
+* Social icons for Goodreads and Wikipedia.
 
 = 1.25.0 =
 * A glossary of the guide's Arabic terms in English and Malay: twenty-nine terms, each with its Arabic, a short definition and a link to the page that explains it. Where a definition comes from a classical scholar, a note names the book and page.
@@ -281,7 +287,7 @@ EB Garamond, Copyright 2017 The EB Garamond Project Authors. SIL Open Font Licen
 Arslan Wessam A and B, by Arslan (Dev-Point.com). No licence text is included in the font files. See fonts/arslan-wessam/NOTICE.txt.
 Noto Naskh Arabic, Copyright 2022 The Noto Project Authors. SIL Open Font License 1.1. See fonts/noto-naskh-arabic/OFL.txt.
 adhan 4.4.6 (prayer-time calculation), Copyright 2016 Batoul Apps. MIT License. See js/vendor/adhan-LICENSE.txt. js/vendor/adhan.js is the unminified source of js/vendor/adhan.min.js, both from the adhan 4.4.6 npm package (lib/bundles/adhan.umd.js and adhan.umd.min.js).
-Social icons in images/social (X, Facebook, YouTube, Instagram, TikTok, Threads, Bluesky, Mastodon, Telegram, WhatsApp, Signal, LINE, Discord, Reddit, Pinterest, Spotify, SoundCloud, Vimeo, Substack, Medium, GitHub): Minimalist Social Icons Pack, GPL. These twenty-one come from CC0 sources; the pack's two CC BY 4.0 icons (LinkedIn and Scribd, from Font Awesome Free) are not bundled. The brand marks belong to their owners.
+Social icons in images/social (X, Facebook, YouTube, Instagram, TikTok, Threads, Bluesky, Mastodon, Telegram, WhatsApp, Signal, LINE, Discord, Reddit, Pinterest, Spotify, SoundCloud, Vimeo, Substack, Medium, GitHub, Goodreads, Wikipedia): Minimalist Social Icons Pack, GPL. These twenty-three come from CC0 sources; the pack's two CC BY 4.0 icons (LinkedIn and Scribd, from Font Awesome Free) are not bundled. The brand marks belong to their owners.
 Print stylesheet (css/print.css): based on Hartija CSS Print Framework 1.0, Copyright 2014 Vladimir Carrer, MIT License. See css/print-LICENSE.txt.
 KFGQPC HAFS Uthmanic Script, Copyright 2010 King Fahd Glorious Quran Printing Complex. Free to use, copy and distribute; the file must not be modified.
 Served as a WOFF2 conversion of the original TTF by the owner's decision of 2026-10-26, accepting that restriction. See fonts/kfgqpc/LICENSE.txt.

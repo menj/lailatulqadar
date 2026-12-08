@@ -2,6 +2,11 @@
 
 All notable changes to the Lailatulqadar theme are recorded here.
 
+## 1.25.1 (2026-12-08)
+
+### Added
+- Social icons for Goodreads and Wikipedia, from the CC0 part of the Minimalist Social Icons Pack (23 networks in all), with their address fields under Theme Options > Reading and sharing (`social_goodreads`, `social_wikipedia`).
+
 ## 1.25.0 (2026-11-30)
 
 A glossary of the guide's Arabic terms, in English and Malay.

@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.25.1
+Stable tag: 1.25.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -138,6 +138,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.25.2 =
+Nothing to do. The Islamic Dilemma page in each language takes its new links on the first admin visit, unless you have edited it.
+
 = 1.25.1 =
 Nothing to do. Two new profile fields, Goodreads and Wikipedia, wait under Reading and sharing.
 
@@ -205,6 +208,9 @@ Four plugin features are built in. Once the new Reading and sharing tab is set, 
 Theme Options has a new card layout with tabs that switch without a reload. Every setting keeps its value. Setup runs once on the first admin visit.
 
 == Changelog ==
+
+= 1.25.2 =
+* The Islamic Dilemma page links to the full answer on islamicdilemma.info, in English and Malay.
 
 = 1.25.1 =
 * Social icons for Goodreads and Wikipedia.

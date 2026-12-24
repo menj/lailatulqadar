@@ -14,6 +14,10 @@ An upload straight into the live folder is riskier. While one of the PHP files `
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## To 1.25.2
+
+Nothing to do. On the first admin visit, setup gives the Islamic Dilemma page in each language its new text, unless you have edited it. An edited page is listed on the Tools tab as "Edited, not updated", with a button to replace it; or add the two links by hand from `content/en/dilemma.json` and `content/ms/dilemma.json`. Clear any page cache.
+
 ## To 1.25.1
 
 Nothing to do. Fill in the Goodreads or Wikipedia address under Theme Options > Reading and sharing > Social icons to show their icons.

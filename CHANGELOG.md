@@ -2,6 +2,12 @@
 
 All notable changes to the Lailatulqadar theme are recorded here.
 
+## 1.25.2 (2026-12-24)
+
+### Changed
+- The Islamic Dilemma and the Qurʾān as Guardian (`dilemma`) links to the full answer on islamicdilemma.info (`/muslim-response/`), in both languages. The section "Why the Islamic dilemma is a false dilemma" gains one sentence naming it, and the further reading box lists it first. The Malay text says the page is in English, as the box label already does.
+- `inc/data/seed-history.json` rebuilt with `bin/build-seed-history.php`. It adds the shipped versions of the articles that were missing from it, so an unedited page is still recognised. No hash was dropped.
+
 ## 1.25.1 (2026-12-08)
 
 ### Added
